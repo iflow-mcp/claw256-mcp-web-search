@@ -23,9 +23,15 @@ for (const envVar of requiredEnvVars) {
 
 async function main(): Promise<void> {
   try {
-    // Initialize browser pool
-    await browserPool.initialize();
-    logger.info('Browser pool initialized');
+    // Try to initialize browser pool (may fail in headless environments)
+    try {
+      await browserPool.initialize();
+      logger.info('Browser pool initialized');
+    } catch (browserError) {
+      const errorMessage = browserError instanceof Error ? browserError.message : String(browserError);
+      logger.warn('Browser pool initialization failed (headless environment?):', { error: errorMessage });
+      logger.warn('Server will continue without browser support. Web scraping features may not work.');
+    }
 
     // Start the MCP server with stdio transport
     const transport = new StdioServerTransport();

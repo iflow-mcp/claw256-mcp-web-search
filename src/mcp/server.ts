@@ -93,9 +93,6 @@ class WebSearchMcpServer {
 
   public async start(transport: StdioServerTransport): Promise<void> {
     try {
-      // Initialize browser pool
-      await browserPool.initialize();
-      logger.info('Browser pool initialized');
 
       // Connect to transport
       await this.server.connect(transport);

@@ -1,0 +1,2 @@
+GOOGLE_API_KEY=test_key
+GOOGLE_SEARCH_ENGINE_ID=test_id
